@@ -1,0 +1,168 @@
+{
+  "name": "gemini-ide-integration",
+  "displayName": "Gemini IDE Integration",
+  "publisher": "wiszel",
+  "version": "1.2.0",
+  "license": "MIT",
+  "homepage": "https://github.com/wiszel/gemini-ide-integration",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wiszel/gemini-ide-integration.git"
+  },
+  "description": "Dual-input Accept/Reject/Amend diff & plan controls for Antigravity CLI (agy).",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "geminiIde.acceptDiff",
+        "title": "Accept",
+        "icon": "$(check)"
+      },
+      {
+        "command": "geminiIde.rejectDiff",
+        "title": "Reject",
+        "icon": "$(close)"
+      },
+      {
+        "command": "geminiIde.amendDiff",
+        "title": "Amend",
+        "icon": "$(comment)"
+      },
+      {
+        "command": "geminiIde.approvePlanReview",
+        "title": "Approve & Review",
+        "icon": "$(check)"
+      },
+      {
+        "command": "geminiIde.approvePlanAuto",
+        "title": "Approve & Auto-Accept",
+        "icon": "$(zap)"
+      },
+      {
+        "command": "geminiIde.sendPlanAdjustment",
+        "title": "Send Adjustment",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "geminiIde.rejectPlan",
+        "title": "Reject",
+        "icon": "$(close)"
+      },
+      {
+        "command": "geminiIde.addPlanComment",
+        "title": "Add Plan Comment",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "geminiIde.replyPlanComment",
+        "title": "Add Comment"
+      },
+      {
+        "command": "geminiIde.deletePlanComment",
+        "title": "Delete Comment",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "geminiIde.deletePlanThread",
+        "title": "Delete Thread",
+        "icon": "$(trash)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "geminiIde.addPlanComment",
+          "when": "geminiIde.isPlanTab",
+          "group": "navigation@0"
+        },
+        {
+          "command": "geminiIde.acceptDiff",
+          "when": "geminiIde.isDiffTab",
+          "group": "navigation@1"
+        },
+        {
+          "command": "geminiIde.rejectDiff",
+          "when": "geminiIde.isDiffTab",
+          "group": "navigation@2"
+        },
+        {
+          "command": "geminiIde.amendDiff",
+          "when": "geminiIde.isDiffTab",
+          "group": "navigation@3"
+        },
+        {
+          "command": "geminiIde.approvePlanReview",
+          "when": "geminiIde.isPlanTab",
+          "group": "navigation@1"
+        },
+        {
+          "command": "geminiIde.approvePlanAuto",
+          "when": "geminiIde.isPlanTab",
+          "group": "navigation@2"
+        },
+        {
+          "command": "geminiIde.sendPlanAdjustment",
+          "when": "geminiIde.isPlanTab",
+          "group": "navigation@3"
+        },
+        {
+          "command": "geminiIde.rejectPlan",
+          "when": "geminiIde.isPlanTab",
+          "group": "navigation@4"
+        }
+      ],
+      "comments/commentThread/context": [
+        {
+          "command": "geminiIde.replyPlanComment",
+          "when": "commentController == geminiIde.planComments",
+          "group": "inline"
+        }
+      ],
+      "comments/commentThread/title": [
+        {
+          "command": "geminiIde.deletePlanThread",
+          "when": "commentController == geminiIde.planComments",
+          "group": "navigation"
+        }
+      ],
+      "comments/comment/title": [
+        {
+          "command": "geminiIde.deletePlanComment",
+          "when": "commentController == geminiIde.planComments",
+          "group": "inline"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "geminiIde.addPlanComment",
+        "key": "alt+c",
+        "when": "geminiIde.isPlanTab"
+      },
+      {
+        "command": "geminiIde.acceptDiff",
+        "key": "alt+enter",
+        "when": "geminiIde.isDiffTab"
+      },
+      {
+        "command": "geminiIde.rejectDiff",
+        "key": "alt+backspace",
+        "when": "geminiIde.isDiffTab"
+      },
+      {
+        "command": "geminiIde.amendDiff",
+        "key": "alt+shift+enter",
+        "when": "geminiIde.isDiffTab"
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "gemini-ide-integration": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "./scripts/vscode-diff-hook.sh",
+        "timeout": 10
+      }
+    ],
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "./scripts/vscode-diff-hook.sh",
+        "timeout": 10
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./scripts/vscode-diff-hook.sh",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./scripts/vscode-diff-hook.sh",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "./scripts/vscode-diff-hook.sh",
+        "timeout": 10
+      }
+    ]
+  }
+}

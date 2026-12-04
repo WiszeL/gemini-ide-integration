@@ -1,0 +1,25 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "gemini-ide-integration",
+  "displayName": "Gemini IDE Integration",
+  "version": "1.2.0",
+  "description": "Virtual VS Code diff review (Accept/Reject/Amend) and native inline plan comments for Antigravity CLI (agy).",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Explain how Gemini IDE Integration works across plan, default, and auto modes"
+  ],
+  "author": {
+    "name": "wiszel",
+    "url": "https://github.com/wiszel"
+  },
+  "homepage": "https://github.com/wiszel/gemini-ide-integration",
+  "repository": "https://github.com/wiszel/gemini-ide-integration",
+  "license": "MIT",
+  "keywords": [
+    "vscode",
+    "diff",
+    "plan",
+    "review",
+    "hooks"
+  ]
+}
